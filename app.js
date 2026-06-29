@@ -280,6 +280,7 @@ function fillChips(){
   document.getElementById('cDist').innerHTML  = s.dist_nm+'<small>nm</small>';
   document.getElementById('cTotal').textContent = s.total;
   document.getElementById('cMoving').textContent = s.moving;
+  document.getElementById('cFuel').innerHTML  = s.fuel_nm_l+'<small>nm/L</small>';
   document.getElementById('cAvg').innerHTML   = s.avg+'<small>kn</small>';
   document.getElementById('cAvgMov').innerHTML= s.avgmov+'<small>kn</small>';
   document.getElementById('cMax').innerHTML   = s.max+'<small>kn</small>';

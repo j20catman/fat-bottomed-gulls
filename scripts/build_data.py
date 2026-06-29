@@ -39,6 +39,13 @@ CUT      = 3622
 EP_START = 3418
 EP_END   = 3470
 
+# --- Fuel (manual measurements; NOT derived from GPS) ---
+# 25:1 petrol:oil premix. The burn is matched to the under-own-power distance
+# (dist_nm) only -- the engine was dead during the tow, so no fuel after CUT.
+FUEL_START_L = 20.95   # litres of premix in the tank at the start
+FUEL_LEFT_KG = 7.643   # premix remaining afterward, weighed (tank weight removed)
+FUEL_DENS    = 0.745   # kg/L density of 25:1 premix (~0.74 petrol + ~0.88 2-stroke oil)
+
 
 def haversine(a, b):
     R = 6371000
@@ -99,6 +106,11 @@ def main():
     avgmov_kn = (movd / movt) * KN
     max_kn = max(sm)
 
+    # fuel: convert remaining mass -> volume, derive litres burned and nm/litre
+    fuel_left_l = FUEL_LEFT_KG / FUEL_DENS
+    fuel_used_l = FUEL_START_L - fuel_left_l
+    fuel_nm_l   = dist_nm / fuel_used_l
+
     # histogram: minutes spent in each 1-knot band (excl. breakdown episode)
     bins = {}
     for i in range(1, len(rows)):
@@ -152,6 +164,8 @@ def main():
             'avg': round(avg_kn, 1),
             'avgmov': round(avgmov_kn, 1),
             'max': round(max_kn, 1),
+            'fuel_used_l': round(fuel_used_l, 1),
+            'fuel_nm_l': round(fuel_nm_l, 1),
         },
         'avg': round(avg_kn, 2),
         'avgmov': round(avgmov_kn, 2),
@@ -177,6 +191,7 @@ def main():
     print(f"  distance {data['stats']['dist_nm']} nm")
     print(f"  total {data['stats']['total_hms']}  moving {data['stats']['moving']}")
     print(f"  avg {data['avg']} kn  avg-moving {data['avgmov']} kn  max {data['stats']['max']} kn")
+    print(f"  fuel {data['stats']['fuel_used_l']} L burned  ->  {data['stats']['fuel_nm_l']} nm/L")
     print(f"  link points: {len(link)}")
 
 

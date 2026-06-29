@@ -52,7 +52,8 @@ inspecting the speed trace; if you re-cut, these are the only magic numbers:
 
 ```jsonc
 {
-  "stats": { "dist_nm", "total", "total_hms", "moving", "avg", "avgmov", "max" },
+  "stats": { "dist_nm", "total", "total_hms", "moving", "avg", "avgmov", "max",
+             "fuel_used_l", "fuel_nm_l" },   // fuel from manual measurements, see build_data.py
   "avg": 4.47, "avgmov": 5.94,           // full-precision for chart lines
   "hist": [[knot_band, minutes], ...],    // time at speed
   "splits_nm": [[nm_index, knots], ...],  // per-nautical-mile moving pace
