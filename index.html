@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Round De Island Seagull Race 2026</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="card">
+
+  <div class="banner">
+    <div class="flag">Bermuda · 27 June 2026</div>
+    <h1>Round De Island<br>Seagull Race <span class="yr">’26</span></h1>
+    <div class="dnf-stamp">DNF</div>
+    <div class="boatline">
+      <div class="numwrap">
+        <span class="num">#88</span>
+        <span class="twinkle t1"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 6 4 9 12 12-8 3-11 6-12 12-1-6-4-9-12-12C8 9 11 6 12 0z"/></svg></span>
+        <span class="twinkle t2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 6 4 9 12 12-8 3-11 6-12 12-1-6-4-9-12-12C8 9 11 6 12 0z"/></svg></span>
+        <span class="twinkle t3"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 6 4 9 12 12-8 3-11 6-12 12-1-6-4-9-12-12C8 9 11 6 12 0z"/></svg></span>
+      </div>
+      <div class="boatname">Fat Bottomed Gulls<small>Seagull Kingfisher</small></div>
+    </div>
+
+    <svg class="waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="layer2" fill="#3FA9D4" fill-opacity="0.55" d="M0,70 C90,40 180,40 270,62 C360,84 450,96 540,78 C630,60 720,30 810,46 C900,62 990,96 1080,82 C1140,72 1175,62 1200,58 L1200,120 L0,120 Z"/>
+      <path class="layer" fill="#23C4C4" fill-opacity="0.6" d="M0,86 C100,62 200,58 300,76 C400,94 500,104 600,86 C700,68 800,44 900,62 C1000,80 1100,104 1200,88 L1200,120 L0,120 Z"/>
+      <path fill="#ffffff" d="M0,100 C70,86 130,84 200,96 C250,104 280,112 330,104 C300,96 280,86 250,84 C300,78 340,90 380,100 C440,114 520,116 580,102 C560,94 540,86 512,86 C560,80 600,92 645,102 C710,116 790,114 850,100 C828,92 808,86 784,88 C832,80 874,94 918,104 C982,118 1060,116 1120,102 C1150,96 1178,92 1200,94 L1200,120 L0,120 Z"/>
+      <g fill="#ffffff" opacity="0.85">
+        <circle cx="120" cy="92" r="3"/><circle cx="410" cy="96" r="2.5"/><circle cx="690" cy="94" r="3"/><circle cx="960" cy="98" r="2.5"/><circle cx="1130" cy="92" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chips">
+    <div class="chip"><div class="k">Distance</div><div class="v" id="cDist">–</div></div>
+    <div class="chip"><div class="k">Total time</div><div class="v" id="cTotal">–</div></div>
+    <div class="chip"><div class="k">Moving Time</div><div class="v" id="cMoving">–</div></div>
+    <div class="chip"><div class="k">Avg Speed</div><div class="v" id="cAvg">–</div></div>
+    <div class="chip"><div class="k">Avg Moving Speed</div><div class="v" id="cAvgMov">–</div></div>
+    <div class="chip"><div class="k">Top speed</div><div class="v" id="cMax">–</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="mapwrap">
+      <div class="mapctrl">
+        <button id="btnSat" class="on">Satellite</button>
+        <button id="btnSpd">Speed</button>
+      </div>
+      <div class="zoomctrl">
+        <button id="zin">+</button><button id="zout">&minus;</button><button id="zfit" style="font-size:11px;">FIT</button>
+      </div>
+      <canvas id="map"></canvas>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:#37e0a0"></span>Start</span>
+      <span id="legTrack"><span class="swatch" style="background:#FFD23F"></span>Track</span>
+      <span><span class="dot" style="background:#FFD23F"></span>Breakdown</span>
+      <span><span class="dot" style="background:#FF6B4A"></span>DNF</span>
+      <span id="spdscale"><span>slow</span><span class="bar"></span><span id="spdFast">fast</span></span>
+    </div>
+    <div class="hint">Tap the track or a speed chart to link a point across all three</div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">Speed over distance</div>
+    <canvas id="spdD" class="c"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle">Speed over time</div>
+    <canvas id="spdT" class="c"></canvas>
+  </div>
+
+  <div class="twocol">
+    <div class="panel">
+      <div class="ptitle">Time at speed</div>
+      <canvas id="hist" class="c"></canvas>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Per-mile pace (nm)</div>
+      <canvas id="splits" class="c"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
