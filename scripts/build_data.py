@@ -34,6 +34,7 @@ OUT  = os.path.join(HERE, 'data', 'race.json')
 KN = 1.94384      # m/s -> knots
 NM = 1852.0       # metres per nautical mile
 M  = 1609.34      # metres per statute mile
+US_GAL = 3.785412 # litres per US gallon (for MPG / nm-per-gallon)
 
 CUT      = 3622
 EP_START = 3418
@@ -110,6 +111,9 @@ def main():
     fuel_left_l = FUEL_LEFT_KG / FUEL_DENS
     fuel_used_l = FUEL_START_L - fuel_left_l
     fuel_nm_l   = dist_nm / fuel_used_l
+    fuel_gal_us = fuel_used_l / US_GAL          # US gallons burned
+    fuel_mpg    = dist_mi / fuel_gal_us         # statute miles per US gallon
+    fuel_nm_gal = dist_nm / fuel_gal_us         # nautical miles per US gallon
 
     # histogram: minutes spent in each 1-knot band (excl. breakdown episode)
     bins = {}
@@ -166,6 +170,8 @@ def main():
             'max': round(max_kn, 1),
             'fuel_used_l': round(fuel_used_l, 1),
             'fuel_nm_l': round(fuel_nm_l, 1),
+            'fuel_mpg': round(fuel_mpg, 1),
+            'fuel_nm_gal': round(fuel_nm_gal, 1),
         },
         'avg': round(avg_kn, 2),
         'avgmov': round(avgmov_kn, 2),
@@ -191,7 +197,8 @@ def main():
     print(f"  distance {data['stats']['dist_nm']} nm")
     print(f"  total {data['stats']['total_hms']}  moving {data['stats']['moving']}")
     print(f"  avg {data['avg']} kn  avg-moving {data['avgmov']} kn  max {data['stats']['max']} kn")
-    print(f"  fuel {data['stats']['fuel_used_l']} L burned  ->  {data['stats']['fuel_nm_l']} nm/L")
+    print(f"  fuel {data['stats']['fuel_used_l']} L burned  ->  {data['stats']['fuel_nm_l']} nm/L, "
+          f"{data['stats']['fuel_mpg']} mpg(US), {data['stats']['fuel_nm_gal']} nm/US-gal")
     print(f"  link points: {len(link)}")
 
 
