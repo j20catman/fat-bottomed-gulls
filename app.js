@@ -54,7 +54,7 @@ function refreshSelection(){
 /* ================= MAP ================= */
 const map=document.getElementById('map');
 let view={z:13,cx:0,cy:0,init:false};
-let mode={sat:true,spd:false};
+let mode={sat:true,spd:true};
 let tileCache={};
 
 const lon2wx=(lon,z)=>(lon+180)/360*Math.pow(2,z)*256;
@@ -292,6 +292,9 @@ fetch('data/race.json')
   .then(d=>{
     DATA=d;
     fillChips();
+    // reflect the initial map colour mode in the legend (speed scale on by default)
+    document.getElementById('spdscale').style.display=mode.spd?'inline-flex':'none';
+    document.getElementById('legTrack').style.display=mode.spd?'none':'inline-flex';
     drawSpdD=makeSpeedChart('spdD','nm',DATA.link_max_nm,[0,5,10,15,20],t=>t,'distance (nautical miles)');
     drawSpdT=makeSpeedChart('spdT','hr',DATA.link_max_hr,[0,1,2,3,4,5],t=>t+'h','elapsed time (hours)');
     renderAll();
