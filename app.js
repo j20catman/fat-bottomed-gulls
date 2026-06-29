@@ -12,6 +12,7 @@ const NAVY='#16266B', SKY='#3FA9D4', TEAL='#23C4C4', SUN='#FFD23F', CORAL='#FF6B
 
 let DATA = null;
 let selIndex = -1;
+let units = 'nm';                // 'nm' | 'metric' | 'imperial' -> units for the 5 stat chips
 const CHARTS = {};               // id -> { redraw() }
 
 /* ---------- helpers ---------- */
@@ -275,17 +276,30 @@ function renderAll(){
   drawSpdD();drawSpdT();drawHist();drawSplits();
 }
 
+function setChip(id,val,unit){document.getElementById(id).innerHTML=val+'<small>'+unit+'</small>';}
+
+/* The five unit-bearing chips (distance, fuel economy, three speeds) reskin to
+ * the selected system. Speeds convert from knots; distance from nm; fuel economy
+ * picks the matching pre-computed metric. Time (Total/Moving) is unit-free. */
+function applyUnits(){
+  const s=DATA.stats;
+  let dist,distU,mul,spdU,fuel,fuelU;
+  if(units==='metric'){       dist=s.dist_nm*1.852;     distU='km'; mul=1.852;    spdU='km/h'; fuel=s.fuel_nm_l;   fuelU='nm/L'; }
+  else if(units==='imperial'){ dist=s.dist_nm*1.150779; distU='mi'; mul=1.150779; spdU='mph';  fuel=s.fuel_mpg;    fuelU='mpg'; }
+  else {                       dist=s.dist_nm;          distU='nm'; mul=1;        spdU='kn';   fuel=s.fuel_nm_gal; fuelU='nm/gal'; }
+  setChip('cDist',   dist.toFixed(2),            distU);
+  setChip('cFuel',   fuel.toFixed(1),            fuelU);
+  setChip('cAvg',    (DATA.avg*mul).toFixed(1),  spdU);
+  setChip('cAvgMov', (DATA.avgmov*mul).toFixed(1), spdU);
+  setChip('cMax',    (s.max*mul).toFixed(1),     spdU);
+}
+
 function fillChips(){
   const s=DATA.stats;
-  document.getElementById('cDist').innerHTML  = s.dist_nm+'<small>nm</small>';
   document.getElementById('cTotal').textContent = s.total;
   document.getElementById('cMoving').textContent = s.moving;
-  document.getElementById('cFuel').innerHTML  = s.fuel_nm_l+'<small>nm/L</small>';
-  document.getElementById('cFuelSub').innerHTML = s.fuel_mpg+' mpg · '+s.fuel_nm_gal+' nm/gal';
-  document.getElementById('cAvg').innerHTML   = s.avg+'<small>kn</small>';
-  document.getElementById('cAvgMov').innerHTML= s.avgmov+'<small>kn</small>';
-  document.getElementById('cMax').innerHTML   = s.max+'<small>kn</small>';
   document.getElementById('spdFast').textContent='fast '+DATA.spdmax.toFixed(1)+'kn';
+  applyUnits();
 }
 
 fetch('data/race.json')
@@ -308,6 +322,13 @@ fetch('data/race.json')
     document.getElementById('map').insertAdjacentHTML('afterend',
       '<div class="hint" style="color:#a23b1e">Could not load data/race.json - run a local server (see README).</div>');
   });
+
+/* units toggle (Nautical / Metric / Imperial) -> reskin the 5 stat chips */
+document.querySelectorAll('.ubtn').forEach(b=>b.addEventListener('click',function(){
+  units=this.dataset.u;
+  document.querySelectorAll('.ubtn').forEach(x=>x.classList.toggle('on',x===this));
+  if(DATA)applyUnits();
+}));
 
 /* map control buttons */
 document.getElementById('zin').onclick=()=>zoomAt(1);
