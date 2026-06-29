@@ -295,6 +295,9 @@ fetch('data/race.json')
     drawSpdD=makeSpeedChart('spdD','nm',DATA.link_max_nm,[0,5,10,15,20],t=>t,'distance (nautical miles)');
     drawSpdT=makeSpeedChart('spdT','hr',DATA.link_max_hr,[0,1,2,3,4,5],t=>t+'h','elapsed time (hours)');
     renderAll();
+    // Canvas text doesn't wait for web fonts; repaint once they're ready so every
+    // chart (esp. the histogram, which only paints on load) uses the right fonts.
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(DATA)renderAll();});
   })
   .catch(err=>{
     console.error('Failed to load race data:',err);
